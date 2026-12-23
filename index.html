@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة البرمجة والذكاء الاصطناعي — الترم الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1a2b;
+  --navy-2:#0e2438;
+  --navy-3:#122e46;
+  --green:#1f9d6b;
+  --green-soft:#28b57c;
+  --gold:#d9b25f;
+  --gold-soft:#f0d08a;
+  --text:#eaf1f7;
+  --muted:#9db2c6;
+  --line:rgba(217,178,95,.22);
+  --ok:#2fbf87;
+  --bad:#e2685f;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Cairo',Tahoma,system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(31,157,107,.22), transparent 60%),
+    radial-gradient(700px 420px at 0% 0%, rgba(217,178,95,.10), transparent 55%),
+    var(--navy);
+  color:var(--text);
+  line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+/* ===== header ===== */
+header{padding:34px 0 10px;text-align:center}
+.badge{
+  display:inline-block;font-size:12.5px;letter-spacing:.2px;
+  color:var(--gold-soft);border:1px solid var(--line);
+  padding:5px 14px;border-radius:999px;background:rgba(217,178,95,.07)
+}
+h1{font-size:clamp(22px,5.4vw,30px);margin:14px 0 6px;font-weight:800;line-height:1.5}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.hint{color:var(--muted);font-size:13.5px;margin:18px 0 0;background:rgba(31,157,107,.08);
+  border:1px solid rgba(31,157,107,.25);border-radius:var(--radius);padding:10px 14px}
+
+/* ===== progress ===== */
+.progress{
+  position:sticky;top:0;z-index:20;margin:18px -16px 8px;padding:10px 16px 12px;
+  background:rgba(10,26,43,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(217,178,95,.14)
+}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.progress-row b{color:var(--gold-soft);font-weight:600}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--green),var(--gold));transition:width .35s ease}
+
+/* ===== sections ===== */
+.sec{margin:30px 0 0}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--gold);
+  margin:0 0 4px}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sec-note{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+
+/* ===== blocks ===== */
+.card{
+  background:linear-gradient(180deg,var(--navy-2),var(--navy-3));
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--radius);padding:16px 16px 12px;margin:0 0 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.22)
+}
+.card h3{margin:0 0 8px;font-size:16.5px;font-weight:800;line-height:1.6}
+.card h3 em{color:var(--green-soft);font-style:normal;font-size:12.5px;font-weight:600;
+  display:inline-block;margin-inline-start:8px;opacity:.9}
+.idea{margin:0 0 12px;font-size:14.5px}
+.row{display:flex;gap:9px;font-size:13.5px;margin:0 0 9px;align-items:flex-start}
+.row .tag{
+  flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:8px;margin-top:5px;line-height:1.7
+}
+.tag-ex{background:rgba(31,157,107,.16);color:#6fe0b0;border:1px solid rgba(31,157,107,.35)}
+.tag-tr{background:rgba(226,104,95,.14);color:#f0a29b;border:1px solid rgba(226,104,95,.3)}
+.row p{margin:0}
+.row p b{color:var(--gold-soft);font-weight:600}
+.done{
+  display:flex;align-items:center;gap:8px;justify-content:flex-start;
+  border-top:1px dashed rgba(255,255,255,.10);margin-top:11px;padding-top:9px;
+  font-size:13px;color:var(--muted);cursor:pointer;user-select:none
+}
+.done input{width:17px;height:17px;accent-color:var(--green-soft);cursor:pointer;margin:0}
+.done.checked{color:var(--green-soft)}
+
+/* table for codes */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 2px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{color:var(--gold-soft);font-weight:700;font-size:12.5px}
+td code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:12.5px}
+
+/* ===== quiz ===== */
+#quiz{margin-top:38px}
+.quiz-head{
+  background:linear-gradient(135deg,rgba(31,157,107,.20),rgba(217,178,95,.10));
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px
+}
+.quiz-head h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.quiz-head p{margin:0;color:var(--muted);font-size:13px}
+.qcard{
+  background:linear-gradient(180deg,var(--navy-2),var(--navy-3));
+  border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+  padding:18px 16px;box-shadow:0 12px 28px rgba(0,0,0,.25)
+}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:10px}
+.qmeta b{color:var(--gold-soft);font-weight:700}
+.qtext{font-size:16px;font-weight:800;line-height:1.75;margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:right;width:100%;
+  background:rgba(255,255,255,.045);color:var(--text);border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:11px 12px;font-family:inherit;font-size:14px;line-height:1.7;
+  cursor:pointer;transition:.15s ease
+}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(217,178,95,.10)}
+.opt .k{
+  flex:0 0 auto;width:23px;height:23px;border-radius:7px;background:rgba(255,255,255,.10);
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--gold-soft)
+}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:rgba(47,191,135,.15)}
+.opt.correct .k{background:var(--ok);color:#04180f}
+.opt.wrong{border-color:var(--bad);background:rgba(226,104,95,.15)}
+.opt.wrong .k{background:var(--bad);color:#1d0705}
+.fb{margin-top:13px;border-radius:12px;padding:11px 13px;font-size:13.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:rgba(47,191,135,.12);border:1px solid rgba(47,191,135,.4)}
+.fb.no{background:rgba(226,104,95,.10);border:1px solid rgba(226,104,95,.38)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:#6fe0b0}
+.fb.no b{color:#f0a29b}
+.btn{
+  font-family:inherit;font-size:14.5px;font-weight:700;border-radius:12px;padding:11px 20px;
+  border:1px solid transparent;cursor:pointer;margin-top:14px
+}
+.btn-main{background:linear-gradient(135deg,var(--green),var(--green-soft));color:#04170f}
+.btn-ghost{background:transparent;color:var(--gold-soft);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;padding:8px 4px}
+.score{font-size:44px;font-weight:800;color:var(--gold);line-height:1.2;margin:6px 0}
+.score small{font-size:17px;color:var(--muted);font-weight:600}
+.rmsg{font-size:15px;margin:0 0 6px}
+.miss{text-align:right;margin:16px 0 0;font-size:13.5px}
+.miss h4{margin:0 0 8px;font-size:14px;color:var(--gold-soft)}
+.miss li{margin-bottom:7px;color:#c8d6e3}
+.miss li b{color:#f0a29b;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">تانية بكالوريا · هندسة وعلوم حاسب · الترم الأول</span>
+  <h1>مراجعة <span>البرمجة والذكاء الاصطناعي</span><br>المواضيع اللي غلطت فيها</h1>
+  <p class="sub">١٢ بلوك قصير + اختبار ٢٥ سؤال على نفس المواضيع</p>
+  <p class="hint">اقرأ البلوك في نص دقيقة، علّم عليه لما تخلص، وبعدين انزل على الاختبار. الاختبار سؤال واحد في الشاشة وتصحيحه فوري.</p>
+</header>
+
+<div class="progress">
+  <div class="progress-row">
+    <span>البلوكات اللي خلصتها</span>
+    <span><b id="pCount">0</b> / 12</span>
+  </div>
+  <div class="bar"><i id="pBar"></i></div>
+</div>
+
+<!-- ================= SECURITY ================= -->
+<section class="sec">
+  <h2 class="sec-title">الأول: الأمان</h2>
+  <p class="sec-note">٥ مواضيع — دي اللي وقعت فيها أكتر حاجة.</p>
+
+  <article class="card" data-block>
+    <h3>التشفير المتماثل وغير المتماثل <em>متى ده ومتى ده</em></h3>
+    <p class="idea">المتماثل: مفتاح واحد سري عند الطرفين، سريع جدًا، ومستخدم للبيانات الكبيرة. غير المتماثل: مفتاحين (عام للناس، وخاص معاك)، أبطأ بكتير، وبيحل مشكلة تبادل المفتاح.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>بعد ما مصافحة TLS تخلص، البيانات نفسها بتتشفر <b>متماثل</b> — لأن المصافحة (غير المتماثل) خلصت مهمتها: الطرفين اتفقوا على مفتاح جلسة.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الطالب يقول "البيانات بتتشفر غير متماثل عشان أأمن". لأ: غير المتماثل للتبادل والتحقق، والمتماثل للبيانات.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>المصادقة الثنائية (2FA) <em>عاملين من فئتين</em></h3>
+    <p class="idea">العوامل تلات فئات: <b>معرفة</b> (باسورد، PIN، سؤال سري)، <b>حيازة</b> (تطبيق مصادقة، جهاز، كود SMS)، <b>صفة</b> (بصمة، وش). الشرط: اتنين من فئات <b>مختلفة</b>.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>باسورد + كود من تطبيق المصادقة = 2FA صح (معرفة + حيازة).</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>باسورد + سؤال أمان = مش 2FA، الاتنين "معرفة". وبصمة + وش = برضه مش 2FA، الاتنين "صفة".</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>Zero Trust <em>لا تثق، تحقق دايمًا</em></h3>
+    <p class="idea">مفيش "جوه الشبكة يبقى آمن". كل طلب بيتحقق من المستخدم والجهاز والسياق في كل مرة، وكل حد بياخد أقل صلاحية يحتاجها بس.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>موظف داخل بالـ VPN: لسه بيتحقق منه، ومش بياخد وصول لكل حاجة تلقائي.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>"جوه الشبكة = ثقة" ده نموذج القلعة والخندق، وهو عكس Zero Trust بالظبط.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>التوقيع الرقمي <em>مش تشفير</em></h3>
+    <p class="idea">التوقيع بيتعمل بمفتاحك <b>الخاص</b> (على بصمة الملف/الهاش)، وأي حد بيتحقق بمفتاحك <b>العام</b>. بيضمن المصدر وإن الملف ما اتعدلش — مش بيخلي المحتوى سري.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>عايز تثبت إن الملف منك ومحدش عدّله: توقّعه بمفتاحك الخاص، والطرف التاني يتحقق بالعام.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الخلط بين اتجاه المفاتيح: التشفير = عام للتشفير وخاص للفك. التوقيع = خاص للإنشاء وعام للتحقق.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>أكواد الحالة <em>401 / 403 / 404 / 500</em></h3>
+    <p class="idea">الأكواد بتقول مين المسؤول عن المشكلة: <b>2xx</b> تم، <b>3xx</b> تحويل، <b>4xx</b> المشكلة من الطلب/المستخدم، <b>5xx</b> المشكلة في السيرفر.</p>
+    <table>
+      <tr><th>الكود</th><th>معناه ببساطة</th></tr>
+      <tr><td><code>401</code></td><td>مش متسجل دخول / الهوية مش متأكدة — سجّل دخول الأول.</td></tr>
+      <tr><td><code>403</code></td><td>عرفنا مين انت، بس مش مسموح لك تدخل هنا.</td></tr>
+      <tr><td><code>404</code></td><td>الحاجة دي مش موجودة أصلًا.</td></tr>
+      <tr><td><code>500</code></td><td>خطأ في السيرفر نفسه، مش في طلبك.</td></tr>
+    </table>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>401 و 403 هما اللي بيتلخبطوا: 401 = مين انت؟ / 403 = انت مين عرفت، بس ممنوع.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="sec">
+  <h2 class="sec-title">التاني: مبادئ التصميم وتجربة المستخدم</h2>
+  <p class="sec-note">٤ مواضيع — أغلبها حفظ معنى المبدأ مش اسمه.</p>
+
+  <article class="card" data-block>
+    <h3>مبادئ CRAP <em>تقارب · تباين · محاذاة · تكرار</em></h3>
+    <p class="idea">التقارب: القريب بيتقري كمجموعة، والمسافة بتفصل. التباين: المختلف لازم يبان مختلف (حجم/لون/وزن). المحاذاة: مفيش عنصر عشوائي، فيه خط. التكرار: نفس الألوان والخطوط والأنماط = شكل واحد منظم.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>زر الحذف أحمر وواضح وسط أزرار رمادية = <b>تباين</b>. عنوانه فوق خاناته بلزق = <b>تقارب</b>.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الخلط بين التقارب والتباين: تقارب = مسافات وتجميع. تباين = فرق واضح في الشكل نفسه.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>قواعد نيلسن <em>حالة النظام والتغذية الراجعة</em></h3>
+    <p class="idea">وضوح حالة النظام: المستخدم عارف النظام في أنهي حالة (جاري الحفظ، 3 ثواني فاضلة، انت في صفحة 2 من 5). التغذية الراجعة: بعد كل فعل، رد فوري يقول حصل إيه.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>شريط تقدّم بيقول "بيتم الرفع… 60%" = وضوح حالة النظام. رسالة "تم الحفظ بنجاح" بعد الضغط = تغذية راجعة.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الاتنين بيروحوا لنفس الاختيار. الفرق: الحالة = معلومات عن النظام نفسه؛ التغذية الراجعة = رد على فعل المستخدم.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>دورة PDCA <em>خطّط · نفّذ · قارن · عدّل</em></h3>
+    <p class="idea">Plan تخطط وتحدد هدف → Do تنفّذ → Check تقارن النتايج بالهدف → Act تعدّل وتصحّح وتدخل دورة جديدة.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>"قارنّا النتايج بالهدف" = <b>Check</b>. "عدّلنا الخطة" = <b>Act</b>.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الطالب بيحط التعديل في Check. القاعدة: قارن = Check، غيّر = Act.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>كمي ولا نوعي <em>أرقام ولا كلام</em></h3>
+    <p class="idea">كمي = أرقام وإحصاء: تحليلات الموقع، اختبار A/B، استبيان باختيارات، نسب. نوعي = معنى وسلوك: مقابلات، ملاحظة مستخدمين، أسئلة مفتوحة.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>"A/B test رفع نسبة التحويل 12%" = كمي. "قعدت أتفرج على 3 مستخدمين وهم بيستخدموا الموقع" = نوعي.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>المقابلة بتتحسب كمي، و A/B test بيتحسب نوعي. اسأل نفسك: فيه رقم؟ يبقى كمي.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+</section>
+
+<!-- ================= WEB ================= -->
+<section class="sec">
+  <h2 class="sec-title">التالت: طبقات الويب و HTTP</h2>
+  <p class="sec-note">٣ مواضيع.</p>
+
+  <article class="card" data-block>
+    <h3>الطبقات التلاتة <em>مين بيعمل إيه</em></h3>
+    <p class="idea">العرض (Presentation): الواجهة والإدخال. المنطق (Application/Backend): قواعد العمل والتحقق والصلاحيات. البيانات (Data): التخزين والاسترجاع.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>التحقق من صحة البيانات الحقيقي في <b>الباك إند</b>. الفرونت بيعمل تحقق شكلي للتجربة بس.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>"التحقق في الفرونت كفاية" — لأ: أي حد يقدر يتخطى الفرونت (Postman، تعطيل JS).</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>GET و POST <em>قراءة ولا إرسال</em></h3>
+    <p class="idea">GET: قراءة بدون تعديل، البيانات في الرابط، بتتحفظ في الهيستوري، مناسبة للحاجات اللي تتشارك. POST: إنشاء أو إرسال بيانات (حساسة أو كبيرة)، البيانات في جسم الطلب، مش بتظهر في الرابط.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>كلمة المرور متتبعتش في GET لأن الرابط بيتسجل في الهيستوري واللوجات.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>استخدام GET لعملية بتغيّر بيانات، أو POST لكل حاجة حتى البحث والقراءة.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+
+  <article class="card" data-block>
+    <h3>عيلة الأكواد <em>2xx · 3xx · 4xx · 5xx</em></h3>
+    <p class="idea">200 تم، 201 اتعمل، 301/302 تحويل، 400 طلب غلط، 401 مش متسجل، 403 ممنوع، 404 مش موجود، 500 خطأ سيرفر، 503 السيرفر مش متاح.</p>
+    <div class="row"><span class="tag tag-ex">مثال الامتحان</span><p>لو السؤال قال "المشكلة مش من المستخدم" يبقى 5xx. لو "المستخدم مش مسموح له" يبقى 403.</p></div>
+    <div class="row"><span class="tag tag-tr">اللي بيغلّط</span><p>الطالب بيحسب 500 مشكلة في الطلب. 5xx دايمًا السيرفر، 4xx دايمًا الطلب/المستخدم.</p></div>
+    <label class="done"><input type="checkbox"> فهمته</label>
+  </article>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <div class="quiz-head">
+    <h2>الاختبار — ٢٥ سؤال</h2>
+    <p>سؤال واحد في الشاشة · تصحيح فوري · سبب قصير بعد كل إجابة</p>
+  </div>
+  <div class="qcard" id="qcard"></div>
+</section>
+
+<footer>
+  مراجعة الترم الأول — البرمجة والذكاء الاصطناعي<br>
+  راجع البلوكات الأول، وبعدين جرّب الاختبار تاني لحد ما توصل ٢٥/٢٥.
+</footer>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:"في اتصال HTTPS، بعد ما المصافحة تخلص، البيانات نفسها بتتشفر إزاي؟",
+   o:["تشفير غير متماثل بمفتاحين لكل مستخدم","تشفير متماثل بمفتاح جلسة اتفقوا عليه في المصافحة","بدون تشفير لأن الموقع موثوق","بصمة (هاش) للمحتوى"],
+   a:1, r:"المصافحة غير متماثلة عشان تتبادل المفتاح، وبعدها البيانات بتتشفر متماثل لأنه أسرع بكتير."},
+
+  {q:"إيه أهم ميزة للتشفير المتماثل على غير المتماثل؟",
+   o:["أبطأ بس أأمن","أسرع ومناسب لكميات بيانات كبيرة","مش محتاج مفتاح خالص","بيشتغل بدون إنترنت"],
+   a:1, r:"المتماثل زي AES أسرع بكتير؛ عيبه إن الطرفين لازم يتشاركوا نفس المفتاح بأمان."},
+
+  {q:"المشكلة الأساسية اللي التشفير غير المتماثل بيحلها؟",
+   o:["سرعة نقل البيانات","تبادل المفتاح بين طرفين ما اتقابلوش قبل كده","ضغط الملفات","النسخ الاحتياطي"],
+   a:1, r:"المفتاح العام بيتشارك علني، والخاص بيفضل معاك — فمفيش حاجة سحرية تتبعت."},
+
+  {q:"أي مجموعة دي تعتبر 2FA صح؟",
+   o:["كلمة مرور + سؤال سري","كلمة مرور + كود من تطبيق المصادقة","كلمة مرور + PIN تاني","بصمة الإصبع + التعرف على الوش"],
+   a:1, r:"معرفة (باسورد) + حيازة (تطبيق) = فئتين مختلفتين."},
+
+  {q:"ليه كلمة مرور + سؤال «إيه اسم أول مدرسة» مش 2FA؟",
+   o:["لأن السؤال سهل حد يخمنه","لأن الاتنين من فئة المعرفة","لأن السؤال مش مشفر","لأن كلمة المرور قصيرة"],
+   a:1, r:"عاملين من نفس الفئة = عامل واحد فعليًا، مش اتنين."},
+
+  {q:"Zero Trust معناه إيه؟",
+   o:["مفيش وصول من خارج الشبكة","كل طلب بيتحقق منه في كل مرة، حتى لو جوه الشبكة","كل الموظفين بياخدوا وصول كامل بعد تسجيل الدخول","تشفير كل الملفات"],
+   a:1, r:"القاعدة: لا تثق، تحقق دايمًا — ومعاها أقل صلاحية ممكنة."},
+
+  {q:"موظف داخل على الشبكة بالـ VPN. في نموذج Zero Trust:",
+   o:["بياخد وصول كامل لأنه جوه الشبكة","لسه بيتحقق من هويته وجهازه في كل طلب","بيتحقق منه مرة واحدة في اليوم","بياخد صلاحية المدير تلقائي"],
+   a:1, r:"مكان الجهاز في الشبكة مش دليل ثقة."},
+
+  {q:"عايز تثبت إن الملف منك ومحدش عدّل فيه. تعمل إيه؟",
+   o:["تشفره بمفتاحك العام","توقّعه بمفتاحك الخاص","توقّعه بمفتاحك العام","تحفظ الهاش في ملف تاني"],
+   a:1, r:"التوقيع بيتعمل بالخاص، وأي حد يتحقق بالعام."},
+
+  {q:"التوقيع الرقمي بيضمن إيه بالظبط؟",
+   o:["سرية المحتوى","مصدر الملف وإنه ما اتعدلش","سرعة التحميل","إن الملف خالي من الفيروسات"],
+   a:1, r:"التوقيع مش تشفير — المحتوى ممكن يفضل مقروء، بس مضمون المصدر والسلامة."},
+
+  {q:"مبدأ التقارب (Proximity) في CRAP بيقول إيه؟",
+   o:["العناصر المختلفة لازم تبان مختلفة","العناصر القريبة بتتقري كمجموعة، والمسافة بتفصل المجموعات","كل العناصر على نفس خط المحاذاة","كرر نفس اللون في كل صفحة"],
+   a:1, r:"تقارب = مسافات وتجميع، مش ألوان."},
+
+  {q:"زر «احذف الحساب» أحمر وواضح وسط أزرار رمادية. ده تطبيق لمبدأ:",
+   o:["التكرار","التباين","المحاذاة","التقارب"],
+   a:1, r:"التباين بيفرّق العنصر المهم عن باقي العناصر بشكل واضح."},
+
+  {q:"استخدام نفس الخط والألوان وشكل الأزرار في كل صفحة = مبدأ:",
+   o:["التكرار","التباين","التقارب","الحرية"],
+   a:0, r:"التكرار بيوحّد الشكل ويخلي الموقع متماسك."},
+
+  {q:"شريط بيقول «بيتم الحفظ… 3 ثواني فاضلة». ده أساسًا:",
+   o:["تغذية راجعة","وضوح حالة النظام","منع الأخطاء","الاتساق"],
+   a:1, r:"المستخدم عارف النظام في أنهي حالة وفي إيه جاي."},
+
+  {q:"المستخدم ضغط «حفظ» وطلعتله رسالة «تم الحفظ بنجاح». ده:",
+   o:["وضوح حالة النظام","تغذية راجعة","حرية المستخدم","الاعتراف بدل التذكر"],
+   a:1, r:"رد فوري على فعل المستخدم = تغذية راجعة."},
+
+  {q:"«قارنّا النتايج اللي طلعت بالهدف اللي خططنا له» — دي مرحلة:",
+   o:["Plan","Do","Check","Act"],
+   a:2, r:"المقارنة والتقييم = Check."},
+
+  {q:"«عدّلنا الخطة وعملنا دورة جديدة» — دي مرحلة:",
+   o:["Act","Check","Plan","Do"],
+   a:0, r:"التعديل والتحسين = Act، وبعدها تبدأ دورة PDCA جديدة."},
+
+  {q:"أي واحد من دول بيانات كمية؟",
+   o:["مقابلة مع 5 طلبة","نتيجة A/B test بنسبة تحويل 12%","ملاحظة مستخدم وهو بيستخدم الموقع","تعليقات مفتوحة"],
+   a:1, r:"الكمي أرقام ونسب وإحصاء."},
+
+  {q:"«قعدت أتفرج على 3 مستخدمين وهم بيستخدموا الموقع وأخدت ملاحظات» — ده بحث:",
+   o:["كمي","نوعي","إحصائي","اختبار وحدة"],
+   a:1, r:"ملاحظة سلوك وكلام = نوعي."},
+
+  {q:"قواعد التحقق (validation) الحقيقية مكانها فين؟",
+   o:["الفرونت إند بس","الباك إند","المتصفح","ملف الـ CSS"],
+   a:1, r:"أي حد يقدر يتخطى الفرونت (Postman أو تعطيل JS)، فالحكم هو الباك إند."},
+
+  {q:"طبقة العرض (Presentation) شغلها إيه؟",
+   o:["تخزين البيانات","عرض الواجهة واستقبال الإدخال","قواعد العمل والصلاحيات","النسخ الاحتياطي"],
+   a:1, r:"العرض والإدخال؛ المنطق والصلاحيات في طبقة التطبيق."},
+
+  {q:"GET بيستخدم أساسًا لـ:",
+   o:["إنشاء سجل جديد","قراءة بيانات بدون تعديل","إرسال كلمة مرور","حذف سجل"],
+   a:1, r:"GET للقراءة فقط، ومالوش تأثير على البيانات."},
+
+  {q:"ليه مش صح تبعت كلمة المرور في رابط GET؟",
+   o:["لأنه بطيء","لأن الرابط بيتسجل في الهيستوري واللوجات","لأن GET مش مدعوم في المتصفحات","لأن الرابط قصير"],
+   a:1, r:"الرابط بيتخزن في أماكن كتير، فالباسورد بيبقى مكشوف."},
+
+  {q:"401 Unauthorized معناها عمليًا:",
+   o:["متسجل دخول بس مش مسموح لك","محتاج تسجيل دخول / الهوية مش متأكدة","الصفحة مش موجودة","خطأ في السيرفر"],
+   a:1, r:"401 = مين انت؟ سجّل دخول الأول."},
+
+  {q:"403 Forbidden معناها:",
+   o:["مش متسجل دخول","الهوية معروفة بس مش مسموح لك تدخل","الصفحة مش موجودة","خطأ في السيرفر"],
+   a:1, r:"403 = عرفناك، بس ممنوع. الفرق عن 401 إن الهوية متأكدة."},
+
+  {q:"500 Internal Server Error معناها:",
+   o:["المستخدم غلط في الطلب","خطأ في السيرفر نفسه","الصفحة مش موجودة","محتاج تسجيل دخول"],
+   a:1, r:"أي كود 5xx = المشكلة في السيرفر، مش في طلب المستخدم."}
+];
+
+/* ---- block checkboxes + progress ---- */
+const boxes = [...document.querySelectorAll('[data-block] input[type=checkbox]')];
+const pCount = document.getElementById('pCount');
+const pBar = document.getElementById('pBar');
+function refreshProgress(){
+  const done = boxes.filter(b=>b.checked).length;
+  pCount.textContent = done;
+  pBar.style.width = (done/boxes.length*100).toFixed(1)+'%';
+}
+boxes.forEach(b=>{
+  b.addEventListener('change',()=>{
+    b.closest('.done').classList.toggle('checked', b.checked);
+    refreshProgress();
+  });
+});
+refreshProgress();
+
+/* ---- quiz ---- */
+const card = document.getElementById('qcard');
+let idx = 0, answered = false, score = 0, missed = [];
+
+function renderQuestion(){
+  answered = false;
+  const item = QUESTIONS[idx];
+  const letters = ['أ','ب','ج','د'];
+  card.innerHTML = `
+    <div class="qmeta">
+      <span>سؤال <b>${idx+1}</b> من ${QUESTIONS.length}</span>
+      <span>صح: <b>${score}</b></span>
+    </div>
+    <div class="bar" style="margin-bottom:14px"><i style="width:${(idx/QUESTIONS.length*100).toFixed(1)}%"></i></div>
+    <p class="qtext">${item.q}</p>
+    <div class="opts">
+      ${item.o.map((t,i)=>`<button class="opt" data-i="${i}"><span class="k">${letters[i]}</span><span>${t}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb"></div>
+    <button class="btn btn-main" id="next" disabled>التالي</button>
+  `;
+  card.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>choose(parseInt(btn.dataset.i,10)));
+  });
+  document.getElementById('next').addEventListener('click',next);
+}
+
+function choose(i){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[idx];
+  const opts = [...card.querySelectorAll('.opt')];
+  opts.forEach(o=>o.disabled = true);
+  opts[item.a].classList.add('correct');
+  const fb = document.getElementById('fb');
+  const ok = i === item.a;
+  if(ok){ score++; }
+  else {
+    opts[i].classList.add('wrong');
+    missed.push({q:item.q, correct:item.o[item.a]});
+  }
+  fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `<b>${ok ? 'صح' : 'غلط — الصح: ' + item.o[item.a]}</b>${item.r}`;
+  const nextBtn = document.getElementById('next');
+  nextBtn.disabled = false;
+  nextBtn.textContent = idx === QUESTIONS.length-1 ? 'شوف النتيجة' : 'التالي';
+  card.querySelector('.qmeta span:last-child').innerHTML = 'صح: <b>'+score+'</b>';
+}
+
+function next(){
+  if(idx < QUESTIONS.length-1){ idx++; renderQuestion(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 10, behavior:'smooth'}); }
+  else showResult();
+}
+
+function showResult(){
+  const pct = Math.round(score/QUESTIONS.length*100);
+  let msg = 'محتاج ترجع للبلوكات تاني — ابدأ بالأمان.';
+  if(pct >= 90) msg = 'تمام جدًا، المواضيع دي بقت في دماغك.';
+  else if(pct >= 75) msg = 'كويس — راجع الغلطات بس وعدّي.';
+  else if(pct >= 50) msg = 'نص الطريق. راجع البلوكات الغلط وارجع تاني.';
+  const list = missed.length
+    ? `<div class="miss"><h4>اللي غلطت فيه (${missed.length})</h4><ol>${missed.map(m=>`<li>${m.q} — <b>${m.correct}</b></li>`).join('')}</ol></div>`
+    : `<p class="rmsg" style="margin-top:14px">مفيش ولا غلطة 👌</p>`;
+  card.innerHTML = `
+    <div class="result">
+      <p class="rmsg">نتيجتك</p>
+      <div class="score">${score}<small> / ${QUESTIONS.length}</small></div>
+      <p class="rmsg">${msg}</p>
+      <div class="bar" style="margin:14px 0 4px"><i style="width:${pct}%"></i></div>
+      <button class="btn btn-main" id="again">أعد الاختبار</button>
+      <button class="btn btn-ghost" id="top">ارجع للبلوكات</button>
+    </div>
+    ${list}
+  `;
+  document.getElementById('again').addEventListener('click',()=>{
+    idx = 0; score = 0; missed = [];
+    renderQuestion();
+    window.scrollTo({top: document.getElementById('quiz').offsetTop - 10, behavior:'smooth'});
+  });
+  document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
